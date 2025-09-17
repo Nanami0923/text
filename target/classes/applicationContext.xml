@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns:context="http://www.springframework.org/schema/context"
+       xsi:schemaLocation="
+           http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd
+           http://www.springframework.org/schema/context http://www.springframework.org/schema/context/spring-context.xsd">
+
+    <context:annotation-config/>
+
+    <!-- 练习1 -->
+    <bean id="HelloDao" class="com.example.dao.impl.HelloDaoImpl"/>
+
+    <bean id="HelloService" class="com.example.service.impl.HelloServiceImpl">
+        <property name="helloDao" ref="HelloDao"/>
+    </bean>
+
+    <!-- 被注入的 Bean（Bean 注入用） -->
+    <bean id="address" class="com.example.entity.Address">
+        <property name="city" value="重庆"/>
+        <property name="zipCode" value="400000"/>
+    </bean>
+
+    <bean id="student" class="com.example.entity.Student">
+        <!-- 常量 -->
+        <property name="name" value="小明"/>
+        <property name="age" value="22"/>
+
+        <!-- Bean 注入 -->
+<!--        <property name="address" ref="address"/>-->
+
+        <!-- 数组 -->
+        <property name="books">
+            <array>
+                <value>西游记</value>
+                <value>红楼梦</value>
+                <value>水浒传</value>
+                <value>三国演义</value>
+            </array>
+        </property>
+
+        <!-- List -->
+        <property name="hobbies">
+            <list>
+                <value>听歌</value>
+                <value>弹琴</value>
+                <value>摄影</value>
+            </list>
+        </property>
+
+        <!-- Set -->
+        <property name="games">
+            <set>
+                <value>三角洲</value>
+                <value>PUBG</value>
+            </set>
+        </property>
+
+        <!-- Map -->
+        <property name="cards">
+            <map>
+                <entry key="工商银行" value="6222001111222333"/>
+                <entry key="农业银行" value="6228482222333444"/>
+            </map>
+        </property>
+
+        <!-- NULL -->
+        <property name="wife"><null/></property>
+
+        <!-- Properties -->
+        <property name="info">
+            <props>
+                <prop key="学号">20190604</prop>
+                <prop key="性别">男</prop>
+                <prop key="姓名">小明</prop>
+            </props>
+        </property>
+    </bean>
+</beans>
